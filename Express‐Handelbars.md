@@ -23,15 +23,11 @@ const PORT =process.env.PORT || 8080;
 app.use(express.static('public'));
 
 // Määritellään polku sivujen näkymiin
-app.set('view', './views');
+app.set('views', './views');
 
 // Tehdään palvelimen express-asetukset
 app.engine('handlebars', engine());
 app.set('view engine', 'handlebars');
-
-// Määtirellään URL-reitit
-
-// Käynnistetään palvelin
 ```
 
 Edellä kuvatun koodin jälkeen kirjoitetaan palvelimen varsinainen ohjelmakoodi, jonk ytimen muodostaa URL-reititys. Viimeisenä rivinä `app.js`-tiedostossa on palvelimen käynnistys ja mahdolliset lokitulostukset.
@@ -39,4 +35,39 @@ Edellä kuvatun koodin jälkeen kirjoitetaan palvelimen varsinainen ohjelmakoodi
 ```js
 app.listen(PORT)
 console.log('Started server on port', PORT)
+```
+## URL-reititys
+Seuraavassa esimerkissä on reitit koti- ja about sivulle:
+
+```js
+// MÄÄRITELLÄÄN URL-REITIT
+// ------------------------
+
+// Kotisivu, so. URL pelkästään palvelimen osoite
+app.get('/',(req, res) => {
+
+    // Tämä on leikisti dynaamista dataa, joka on tullut tietokannasta
+    let today = 'keskiviikko';
+    let food = 'nakit ja muusi';
+
+    // Muodostetaan JSON-objekti, joka voidaan lähettää sivulle korvaamaan {{}}-muuttujat
+    let dataToSend = {
+        'dayname': today,
+        'menu': food
+    };
+
+    // Renderöidään kotisivu lähettämällä sinne data
+    res.render('index', dataToSend);
+});
+
+// URL-reitti About-sivulle
+app.get('/about',(req, res) => {
+    
+    // Simuloidaan dynaamista dataa
+    let team = 'TiVi20oa';
+    let dataToSend = {
+        'team': team 
+    };
+    res.render('about', dataToSend)
+});
 ```
