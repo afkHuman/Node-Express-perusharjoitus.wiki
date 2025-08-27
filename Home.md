@@ -7,4 +7,35 @@ Kun repositorio on kloonattu paikalliselle koneelle, luodaan `package.json`-tied
 
 `npm install express-handlebar`
 
+```json
+{
+  "name": "node-express-perusharjoitus",
+  "version": "1.0.0",
+  "description": "Harjoitellaan node-palvelimen koodausta",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VilleSysinoro/Node-Express-perusharjoitus.git"
+  },
+  "keywords": [
+    "Node"
+  ],
+  "author": "VilleS",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/VilleSysinoro/Node-Express-perusharjoitus/issues"
+  },
+  "homepage": "https://github.com/VilleSysinoro/Node-Express-perusharjoitus#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.3",
+    "nodemon": "^3.1.10"
+  }
+}
+
+```
+
 Jotta palvelinta ei tarvitse jatkuvasti käynnistää koodimuutoksten jälkeen voi asentaa **nodemon**-sovelluksen komennolla `npm install nodemon`. Tarvittaessa komennon perään voi listä argumentrin `-g` jolloin laajennus on käytettävissä kaikissa Node-projekteissa.
