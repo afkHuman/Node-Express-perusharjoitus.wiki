@@ -7,6 +7,8 @@ Kun repositorio on kloonattu paikalliselle koneelle, luodaan `package.json`-tied
 
 `npm install express-handlebar`
 
+`npm install -g nodemon`
+
 ```json
 {
   "name": "node-express-perusharjoitus",
